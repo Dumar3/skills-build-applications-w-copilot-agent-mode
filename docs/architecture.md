@@ -30,7 +30,6 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
 - Presentation tier decision: Use React routes and components with shared API client calls, keeping loading, empty, success, and error states accessible.
 - Logic tier decision: Keep HTTP and ID/input checks in the Express route/service layer, with Mongoose owning schema validation and durable relationships.
 - Data tier decision: Use Mongoose models and idempotent seed upserts against MongoDB, preserving unrelated application data.
