@@ -30,13 +30,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
-- Logic tier decision:
-- Data tier decision:
-- Activity tracking approach:
-- Team management approach:
-- Leaderboard approach:
-- Workout suggestions approach:
+- Presentation tier decision: Use React routes and components with the shared API client. Render loading, empty, success, and accessible error states for every capability.
+- Logic tier decision: Keep Express route handling and business behavior in `backend/src/routes` and `backend/src/services`. Validate IDs and input before database writes and return deliberate 4xx responses for invalid requests.
+- Data tier decision: Define required Mongoose fields and relationships in `backend/src/models`, then seed stable demo fixtures with upserts without clearing existing application data.
+- Activity tracking approach: Require existing user and team references, valid minutes, and an activity type. Store the submitted references and values, compute positive points, and add the creation timestamp.
+- Team management approach: Require a team name and mascot, default members to an empty array, accept valid member ObjectIds, and expose member IDs in API responses.
+- Leaderboard approach: Aggregate activity points by team, sort totals highest first, and assign 1-based ranks.
+- Workout suggestions approach: Find the matching user, compare their fitness goal or recent activity with workout focus values, and include a reason that explains the match.
 
 ## Test plan
 
@@ -47,3 +47,9 @@ Record the commands you run and what each failure means.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+
+Expected failures and meanings:
+- Data tier: Model validation failures identify missing required Mongoose fields or members defaults; seed failures identify missing stable, linked, or idempotent demo data.
+- API tier: `501` responses indicate incomplete service implementations. Empty leaderboard or incorrect workout data indicate missing aggregation or recommendation logic.
+- Frontend tier: Missing rendered data indicates incomplete API-backed components. Missing loading, empty, or `role="alert"` states indicate incomplete accessible presentation behavior.
+- Build tiers: Passing builds confirm TypeScript and bundling remain valid; they do not prove contract behavior.
