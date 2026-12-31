@@ -30,13 +30,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision: Use React routes and components with shared API client calls, keeping loading, empty, success, and error states accessible.
-- Logic tier decision: Keep HTTP and ID/input checks in the Express route/service layer, with Mongoose owning schema validation and durable relationships.
-- Data tier decision: Use Mongoose models and idempotent seed upserts against MongoDB, preserving unrelated application data.
-- Activity tracking approach: Validate references and values, compute positive points from minutes, and store the user, team, type, and occurredAt.
-- Team management approach: Require a name and mascot, default members to an empty array, and expose member IDs through team responses.
-- Leaderboard approach: Aggregate activity points by team, sort descending, and assign a 1-based rank.
-- Workout suggestions approach: Match the user's fitness goal or recent activity type to workout focus, and explain the match in a reason.
+- Presentation tier decision:
+- Logic tier decision:
+- Data tier decision:
+- Activity tracking approach:
+- Team management approach:
+- Leaderboard approach:
+- Workout suggestions approach:
 
 ## Test plan
 
@@ -47,10 +47,3 @@ Record the commands you run and what each failure means.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
-
-Recorded verification:
-- Data tier: 5/5 tests passed.
-- API tier: 4/4 tests passed.
-- Presentation tier: 15/15 tests passed.
-- Backend build: passed.
-- Frontend build: passed.
